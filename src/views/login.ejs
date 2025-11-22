@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up</title>
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="login-container">
+
+            <!-- 로그인 폼 -->
+            <form id="loginForm" class="form active" action="/login" method="post">
+                <h2>Login</h2>
+
+                <% if (typeof error !=='undefined' && error) { %>
+                    <div class="error-message">
+                        <%= error %>
+                    </div>
+                    <% } %>
+
+                        <div class="input-box">
+                            <input type="text" name="email" placeholder=" " required>
+                            <label>이메일</label>
+                        </div>
+
+                        <div class="input-box">
+                            <input type="password" name="password" placeholder=" " required>
+                            <label>비밀번호</label>
+                        </div>
+
+                        <div class="login-btn">
+                            <button type="submit">Login</button>
+                        </div>
+
+                        <div class="signup-link">
+                            <p>계정이 없으신가요?
+                                <span id="toSignup">회원가입</span>
+                            </p>
+                        </div>
+            </form>
+
+            <form id="signupForm" class="form" action="/login/signup" method="post">
+                <h2>Sign Up</h2>
+
+                <div class="input-box email-check">
+                    <input type="email" name="email" placeholder=" " required>
+                    <label>이메일</label>
+                    <button type="button" id="emailCheckBtn">중복 확인</button>
+                </div>
+
+                <p id="emailMessage" class="email-message"></p>
+
+                <div class="input-box">
+                    <input type="password" name="password" placeholder=" " required>
+                    <label>비밀번호</label>
+                </div>
+
+                <div class="input-box">
+                    <input type="text" name="username" placeholder=" " required>
+                    <label>이름</label>
+                </div>
+
+                <div class="info-line">
+                    <div class="radio-box">
+                        <label>
+                            <input type="radio" name="gender" value="M">
+                            <span>남</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="gender" value="F">
+                            <span>여</span>
+                        </label>
+                    </div>
+
+
+                    <div class="birth-box">
+                        <label>생년월일</label><br>
+                        <select id="birth-year" name="birth_year" required></select>
+                        <select id="birth-month" name="birth_month" required></select>
+                        <select id="birth-day" name="birth_day" required></select>
+                    </div>
+                </div>
+
+                <div class="input-box">
+                    <input type="tel" name="phone" placeholder=" " required pattern="[0-9]{10,11}">
+                    <label>전화번호</label>
+                </div>
+
+                <div class="login-btn">
+                    <button type="submit">Sign Up</button>
+                </div>
+
+                <div class="signup-link">
+                    <p>이미 계정이 있으신가요?
+                        <span id="toLogin">로그인</span>
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <script src="/js/login.js"></script>
+        <script src="/js/birth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,160 @@
+<div class="top-bar">
+    <!-- 1. 상단 메뉴바 영역 -->
+    <div class="menu-container">
+        <div class="menu-left">
+            <div class="menubar"></div>
+        </div>
+
+        <div class="menu-right">
+            <div class="info-list">
+                <ul>
+                    <li>
+                        <div class="icon-img">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path fill="#ffffff" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
+                                2 6 4 4 6.5 4c1.74 0 3.41 1.01 4.13 2.44h.74C14.09 5.01
+                                15.76 4 17.5 4 20 4 22 6 22 8.5c0 3.78-3.4 6.86-8.55
+                                11.54L12 21.35z" />
+                            </svg>
+                        </div>
+                        <div class="icon-text">
+                            <a href="/wishlist">좋아요</a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon-img">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path fill="#ffffff"
+                                    d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4
+                                7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8V22h19.2v-2.8c0-3.2-6.4-4.8-9.6-4.8z" />
+                            </svg>
+                        </div>
+                        <div class="icon-text"><a href="/mypage">마이</a></div>
+                    </li>
+                    <li>
+                        <div class="icon-img">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path fill="#ffffff" d="M6 7l1.5-4h9L18 7h3v15H3V7h3zm3 2v2h6V9H9zm-3 0v11h12V9H6z" />
+                            </svg>
+                        </div>
+                        <div class="icon-text cart-icon" data-count="<%= cartCount %>">
+                            <a href="/cart/go">장바구니</a>
+                        </div>
+
+                    </li>
+                </ul>
+            </div>
+
+            <div class="auth-links">
+                <% if(!user) { %>
+                    <a href="login">로그인 / 회원가입</a>
+                    <% } else { %>
+                        <span>
+                            <%= user.name %>님 안녕하세요.
+                        </span>
+
+                        <span class="logout-btn"><a href="/login/logout">로그아웃</a></span>
+                        <% } %>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-row">
+        <div class="layout-wrapper">
+            <div class="logo-area">
+                <a href="/">PROJECT</a>
+            </div>
+
+            <div class="search-container">
+                <div class="search-area">
+                    <form action="/search/result" method="get">
+                        <input class="animation" type="text" name="keyword" placeholder="상품명을 검색하세요 ..">
+                        <button class="search-btn" type="submit">
+                            <svg fill="none" viewBox="0 0 18 18" height="18" width="18" class="search-header__icon">
+                                <path fill="#007bff"
+                                    d="M7.132 0C3.197 0 0 3.124 0 6.97c0 3.844 3.197 6.969 7.132 6.969 1.557 0 2.995-.49 4.169-1.32L16.82 18 18 16.847l-5.454-5.342a6.846 6.846 0 0 0 1.718-4.536C14.264 3.124 11.067 0 7.132 0zm0 .82c3.48 0 6.293 2.748 6.293 6.15 0 3.4-2.813 6.149-6.293 6.149S.839 10.37.839 6.969C.839 3.568 3.651.82 7.132.82z">
+                                </path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                <div class="recent-searches">
+                    <ul></ul>
+                </div>
+            </div>
+
+            <!-- 하단 메뉴바 -->
+            <div class="category-container">
+                <% if (user) { %>
+                    <form action="index/<%= user.user_id %>" method="post">
+                        <% } else { %>
+                            <form action="index" method="post">
+                                <% } %>
+                                    <div class="category">
+                                        <label>
+                                            <input type="radio" name="_category" value="properties" checked>
+                                            <span>추천</span>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="_category" value="rate">
+                                            <span>랭킹</span>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="_category" value="discount">
+                                            <span>세일</span>
+                                        </label>
+                                    </div>
+                            </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const searchContainer = document.querySelector('.search-container');
+    const searchInput = document.querySelector('.search-area input');
+    const recentList = document.querySelector('.recent-searches ul');
+    let debounceTimer;
+
+    searchInput.addEventListener('focus', () => {
+        searchContainer.classList.add('search-active');
+    });
+    searchInput.addEventListener('blur', () => {
+        setTimeout(() => searchContainer.classList.remove('search-active'), 200);
+    });
+
+    searchInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        const keyword = searchInput.value.trim();
+
+        debounceTimer = setTimeout(() => {
+            if (keyword === '') {
+                recentList.innerHTML = '';
+                return;
+            }
+
+            fetch(`/search/related?keyword=${encodeURIComponent(keyword)}`)
+                .then(res => res.json())
+                .then(data => {
+                    recentList.innerHTML = '';
+
+                    if (data.length === 0) {
+                        recentList.innerHTML = '<li>연관된 제목 없음</li>';
+                        return;
+                    }
+
+
+                    data.forEach(title => {
+                        const li = document.createElement('li');
+                        li.textContent = title;
+                        li.addEventListener('click', () => {
+                            searchInput.value = title;
+                        });
+                        recentList.appendChild(li);
+                    });
+                })
+                .catch(err => console.error('Fetch Error:', err));
+        }, 300);
+    });
+</script>

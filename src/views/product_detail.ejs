@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= product.product_name %>
+    </title>
+    <link rel="stylesheet" href="/css/product_detail.css">
+    <link rel="stylesheet" href="/css/header.css">
+</head>
+
+<body>
+    <%- include('partials/header', { user: user }) %>
+
+        <div class="detail-container">
+
+            <!-- 썸네일 -->
+            <div class="thumbnail-list">
+                <% images.forEach((img)=> { %>
+                    <div class="thumb-item" onclick="changeImage('<%= img.image_url %>')">
+                        <img src="<%= img.image_url %>" alt="thumb">
+                    </div>
+                    <% }) %>
+            </div>
+
+            <!-- 메인 이미지 -->
+            <div class="main-image">
+                <img id="main-img" src="<%= product.image_url %>" alt="main">
+            </div>
+
+            <!-- 상품 정보 -->
+            <div class="product-info">
+
+                <div class="brand">
+                    <%= product.brand_name ? product.brand_name : '브랜드 없음' %>
+                </div>
+
+                <div class="name">
+                    <%= product.product_name %>
+                </div>
+
+                <div class="rating">★ <%= product.rating_avg %>점</div>
+
+                <% if (product.discount_rate> 0) { %>
+                    <div class="price-box">
+                        <span class="discount-rate">
+                            <%= product.discount_rate %>%
+                        </span>
+                        <span class="discount-price">
+                            <%= product.discount_price.toLocaleString() %>원
+                        </span>
+                        <span class="original-price">
+                            <%= product.price.toLocaleString() %>원
+                        </span>
+                    </div>
+                    <% } else { %>
+                        <div class="price-box">
+                            <span class="price">
+                                <%= product.price.toLocaleString() %>원
+                            </span>
+                        </div>
+                        <% } %>
+
+                            <!-- 옵션 선택 추가 -->
+                            <div class="option-box">
+                                <label for="optionSelect">옵션 선택</label>
+                                <select id="optionSelect">
+                                    <option value="">옵션을 선택하세요</option>
+
+                                    <% options.forEach(opt=> { %>
+                                        <option value="<%= opt.option_id %>">
+                                            <%= opt.option_name %> (재고: <%= opt.stock %>)
+                                        </option>
+                                        <% }) %>
+                                </select>
+                            </div>
+
+                            <!-- 버튼 -->
+                            <div class="buttons">
+                                <button class="cart-btn" onclick="addToCart()">장바구니</button>
+                                <button class="buy-btn" onclick="buyNow()">구매하기</button>
+                            </div>
+
+                            <div class="desc">
+                                <%= product.description %>
+                            </div>
+
+            </div> <!-- product-info -->
+        </div> <!-- detail-container -->
+
+        <script>
+            function changeImage(url) {
+                document.getElementById('main-img').src = url;
+            }
+
+            function addToCart() {
+                const optionId = document.getElementById("optionSelect").value;
+                const returnUrl = window.location.pathname + window.location.search;
+
+                window.location.href = `/cart/add?option_id=${optionId}&returnUrl=${encodeURIComponent(returnUrl)}`;
+            }
+
+
+            function buyNow() {
+                const optionId = document.getElementById("optionSelect").value;
+
+                if (!optionId) {
+                    alert("옵션을 선택하세요.");
+                    return;
+                }
+
+                const ok = confirm("바로 구매하시겠습니까?\n장바구니에 담고 이동합니다.");
+
+                if (!ok) return;
+
+                const returnUrl = window.location.pathname + window.location.search;
+
+                // 장바구니에 추가 후 checkout으로 이동
+                window.location.href = `/cart/add?option_id=${optionId}&directBuy=true&returnUrl=${encodeURIComponent(returnUrl)}`;
+            }
+
+        </script>
+
+</body>
+
+</html>

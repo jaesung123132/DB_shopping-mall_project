@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/mypage.css">
+    <title>마이 페이지</title>
+</head>
+
+<body>
+    <%- include('partials/header', { user: user }) %>
+        <% if(!user) { %>
+            <div class="login-link">
+                <a href="/login">로그인/회원가입하러 가기</a>
+            </div>
+            <% } else { %>
+                <div class="mypage-container">
+                    <div class="info_line">
+                        <h2>마이</h2>
+                        <div class="user_info">
+                            <%= user.name %>
+                        </div>
+                    </div>
+
+
+                    <h3>진행 중 주문 현황 (<%= orderCount %>)</h3>
+
+                    <div class="order-product">
+                        <ul>
+                            <% if (orders.length===0) { %>
+                                <li>현재 진행 중인 주문이 없습니다.</li>
+                                <% } else { %>
+                                    <% orders.forEach(item=> { %>
+                                        <li class="order-item">
+                                            <img src="<%= item.image_url %>" width="120" height="120">
+                                            <div>
+                                                <strong>
+                                                    <%= item.brand_name %>
+                                                        <%= item.product_name %>
+                                                </strong><br>
+                                                옵션: <%= item.color %> / <%= item.size %><br>
+                                                        수량: <%= item.quantity %>개<br>
+                                                            가격: <%= item.price.toLocaleString() %>원<br>
+                                                                상태: <%= item.status %>
+                                            </div>
+                                        </li>
+                                        <% }) %>
+                                            <% } %>
+                        </ul>
+                    </div>
+                </div>
+                </div>
+                <% } %>
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+.mypage-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 40px 80px;
+    margin: 90px auto 0 auto;
+}
+
+.login-link {
+    margin: 450px auto 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-link a {
+    padding: 20px;
+    border-radius: 6px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.login-link a:hover {
+    background-color: #0063ce;
+}
+
+.info_line {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 300;
+}
+
+.user-info {
+    display: flex;
+    justify-content: space-between;
+}
+
+.order-product {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-product ul {
+    list-style: none;
+}
+
+.order-product .order-item {
+    display: flex;
+    padding: 10px 0;
+    gap: 30px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.order-item:hover {
+    background-color: rgba(112, 112, 112, 0.1);
+}
+
+.detail {
+    display: flex;
+    margin: 20px auto 0 auto;
+}
+
+.detail a {
+    margin-left: 80px;
+    color: black;
+    text-decoration: none;
+}
+
+.detail a:hover {
+    text-decoration: underline;
+}

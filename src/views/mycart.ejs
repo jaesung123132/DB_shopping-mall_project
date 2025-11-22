@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>장바구니</title>
+    <link rel="stylesheet" href="/css/cart.css">
+    <link rel="stylesheet" href="/css/header.css">
+</head>
+
+<body>
+    <%- include('partials/header', { user: user }) %>
+
+        <div class="cart-wrapper">
+
+            <!-- 왼쪽: 장바구니 상품 리스트 -->
+            <div class="cart-left">
+
+                <h2>장바구니</h2>
+
+                <div class="cart-top-bar">
+                    <label>
+                        <input type="checkbox" id="checkAll">
+                        전체선택
+                    </label>
+
+                    <button id="deleteSelected">선택 삭제</button>
+                </div>
+
+                <!-- 장바구니 상품 목록 -->
+                <div class="cart-items">
+
+                    <% items.forEach(item=> { %>
+                        <div class="cart-item">
+
+                            <div class="item-check">
+                                <input type="checkbox" class="item-checkbox" value="<%= item.cart_id %>">
+                            </div>
+
+                            <div class="item-img">
+                                <img src="<%= item.image_url %>" alt="">
+                            </div>
+
+                            <div class="item-info">
+                                <div class="item-brand">
+                                    <%= item.brand_name %>
+                                </div>
+                                <div class="item-name">
+                                    <%= item.product_name %>
+                                </div>
+                                <div class="item-option">
+                                    <%= item.option_name %> / <%= item.quantity %>개
+                                </div>
+                                <div class="item-price">
+                                    <% if (item.discount_rate> 0) { %>
+                                        <span class="discount-rate">
+                                            <%= item.discount_rate %>%
+                                        </span>
+                                        <span class="discount-price">
+                                            <%= Number(item.discount_price).toLocaleString() %>원
+                                        </span>
+                                        <span class="original-price">
+                                            <%= Number(item.price).toLocaleString() %>원
+                                        </span>
+                                        <% } else { %>
+                                            <span class="price">
+                                                <%= Number(item.price).toLocaleString() %>원
+                                            </span>
+                                            <% } %>
+                                </div>
+
+
+                            </div>
+
+                            <div class="item-delete">
+                                <button class="delete-btn" data-id="<%= item.cart_id %>">X</button>
+                            </div>
+
+                        </div>
+                        <% }) %>
+
+                </div>
+
+            </div>
+
+            <!-- 오른쪽: 합계 금액 박스 -->
+            <div class="cart-right">
+
+                <h3>구매 금액</h3>
+
+                <div class="price-row">
+                    <span>상품 금액</span>
+                    <span>
+                        <%= totalProductPrice.toLocaleString() %>원
+                    </span>
+                </div>
+
+                <div class="price-row">
+                    <span class="discount-price">할인 금액</span>
+                    <span>
+                        <%= totalDiscount.toLocaleString() %>원
+                    </span>
+                </div>
+
+                <div class="price-row">
+                    <span>배송비</span>
+                    <span>무료배송</span>
+                </div>
+
+                <div class="price-total">
+                    <span>총 구매 금액</span>
+                    <span>
+                        <%= totalFinalPrice.toLocaleString() %>원
+                    </span>
+                </div>
+
+                <button class="order-btn" onclick="buyNow()">구매하기 (<%= items.length %>개)</button>
+
+            </div>
+
+        </div>
+
+        <script src="/js/cart.js"></script>
+        <script>
+            function buyNow() {
+                if (confirm("정말 구매하시겠습니까 ?")) {
+                    location.href = "/purchase/buy";
+                }
+            }
+        </script>
+
+
+        <!-- 공용 삭제 폼 -->
+        <form id="deleteForm" action="/cart/delete" method="POST">
+            <input type="hidden" name="cart_id" id="deleteInput">
+        </form>
+
+        <!-- 선택 삭제 폼 -->
+        <form id="deleteSelectedForm" action="/cart/delete-selected" method="POST">
+            <input type="hidden" name="ids" id="selectedInput">
+        </form>
+
+</body>
+
+</html>
