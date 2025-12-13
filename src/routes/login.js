@@ -23,7 +23,6 @@ router.get('/EmailCheck', (req, res) => {
         }
         return res.json({ exists: results.length > 0 });
     });
-
 });
 
 /// 로그인
@@ -55,40 +54,34 @@ router.post('/', (req, res) => {
 
             req.session.cartCount = cartResult[0].count;
 
-            const redirectTo = req.session.returnTo || '/';
+            const redirectTo = req.session.returnTo || '/shop-mall/';
             delete req.session.returnTo;
 
             return res.redirect(redirectTo);
-        })
+        });
     });
 });
-
 
 // 회원가입 
 router.post('/signup', (req, res) => {
     const { email, password, username, gender, birth_year, birth_month, birth_day, phone } = req.body;
     const birth = `${birth_year}-${birth_month.padStart(2, '0')}-${birth_day.padStart(2, '0')}`;
 
-    console.log('gender: ', gender);
-
     const sql = `
     INSERT INTO users (email, name, password, gender, birth_date, phone, role, created_at, last_login, is_active)
     VALUES (?, ?, ?, ?, ?, ?, 'user', NOW(), NULL, 1)`;
 
-    db.query(sql, [email, username, password, gender, birth, phone], (err, results) => {
+    db.query(sql, [email, username, password, gender, birth, phone], (err) => {
         if (err) throw err;
-
-        res.redirect('/login');
+        res.redirect('/shop-mall/login');
     });
 });
-
 
 // 로그아웃
 router.get('/logout', (req, res) => {
     req.session.destroy(() => {
-        res.redirect('/');
+        res.redirect('/shop-mall/');
     });
 });
-
 
 module.exports = router;

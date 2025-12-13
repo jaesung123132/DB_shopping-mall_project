@@ -5,12 +5,13 @@ const session = require('express-session');
 const parser = require('body-parser');
 
 const app = express();
-const port = 3000;
+const port = 3001;
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
 app.use(parser.urlencoded({ extended: false }));
+app.use('/shop-mall', express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(session({
     secret: 'your_secret_key',
@@ -38,16 +39,16 @@ const searchRouter = require('./routes/search');
 
 console.log("cartRoutes: ", cartRoutes);
 
-app.use('/', mainRoutes);
-app.use('/login', loginRoutes);
-app.use('/api/products', productListRouter);
-app.use('/recommend', recommendRoutes);
-app.use('/product', productRoutes);
-app.use('/cart', cartRoutes);
-app.use('/purchase', orderRoutes);
-app.use('/mypage', mypageRoutes);
-app.use('/wishlist', wishlistsRoutes);
-app.use('/search', searchRouter);
+app.use('/shop-mall', mainRoutes);
+app.use('/shop-mall/login', loginRoutes);
+app.use('/shop-mall/api/products', productListRouter);
+app.use('/shop-mall/recommend', recommendRoutes);
+app.use('/shop-mall/product', productRoutes);
+app.use('/shop-mall/cart', cartRoutes);
+app.use('/shop-mall/purchase', orderRoutes);
+app.use('/shop-mall/mypage', mypageRoutes);
+app.use('/shop-mall/wishlist', wishlistsRoutes);
+app.use('/shop-mall/search', searchRouter);
 
 
 app.listen(port, () => {

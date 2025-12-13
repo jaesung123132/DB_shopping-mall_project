@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login / Sign Up</title>
-    <link rel="stylesheet" href="/css/login.css">
+    <link rel="stylesheet" href="/shop-mall/css/login.css">
 </head>
 
 <body>
@@ -13,7 +13,7 @@
         <div class="login-container">
 
             <!-- 로그인 폼 -->
-            <form id="loginForm" class="form active" action="/login" method="post">
+            <form id="loginForm" class="form active" action="/shop-mall/login" method="post">
                 <h2>Login</h2>
 
                 <% if (typeof error !=='undefined' && error) { %>
@@ -43,7 +43,7 @@
                         </div>
             </form>
 
-            <form id="signupForm" class="form" action="/login/signup" method="post">
+            <form id="signupForm" class="form" action="/shop-mall/login/signup" method="post">
                 <h2>Sign Up</h2>
 
                 <div class="input-box email-check">
@@ -76,7 +76,6 @@
                         </label>
                     </div>
 
-
                     <div class="birth-box">
                         <label>생년월일</label><br>
                         <select id="birth-year" name="birth_year" required></select>
@@ -102,8 +101,8 @@
             </form>
         </div>
 
-        <script src="/js/login.js"></script>
-        <script src="/js/birth.js"></script>
+        <script src="/shop-mall/js/login.js"></script>
+        <script src="/shop-mall/js/birth.js"></script>
 </body>
 
 </html>

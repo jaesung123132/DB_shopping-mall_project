@@ -25,8 +25,8 @@ function updateCartCount(req, callback) {
 // 장바구니 페이지
 router.get('/', (req, res) => {
     if (!req.session.user) {
-        req.session.returnTo = '/cart';
-        return res.redirect('/login');
+        req.session.returnTo = '/shop-mall/cart';
+        return res.redirect('/shop-mall/login');
     }
 
     const userId = req.session.user.user_id;
@@ -50,9 +50,9 @@ router.get('/', (req, res) => {
     db.query(sql, [userId], (err, items) => {
         if (err) throw err;
 
-        let totalProductPrice = 0;   // 정가 총합
-        let totalDiscount = 0;       // 할인 총합
-        let totalFinalPrice = 0;     // 실제 결제 금액
+        let totalProductPrice = 0;
+        let totalDiscount = 0;
+        let totalFinalPrice = 0;
 
         items.forEach(item => {
             const original = item.price * item.quantity;
@@ -77,21 +77,19 @@ router.get('/', (req, res) => {
 // 장바구니 추가
 router.get('/add', (req, res) => {
     const optionId = req.query.option_id;
-    let returnUrl = req.query.returnUrl || req.get('referer') || '/';
+    let returnUrl = req.query.returnUrl || req.get('referer') || '/shop-mall/';
 
-    if (!returnUrl.startsWith('/')) returnUrl = '/';
+    if (!returnUrl.startsWith('/')) returnUrl = '/shop-mall/';
 
-    // 로그인 체크
     if (!req.session.user) {
-        req.session.returnTo = `/cart/add?option_id=${optionId}&returnUrl=${encodeURIComponent(returnUrl)}`;
-        return res.redirect('/login');
+        req.session.returnTo =
+            `/shop-mall/cart/add?option_id=${optionId}&returnUrl=${encodeURIComponent(returnUrl)}`;
+        return res.redirect('/shop-mall/login');
     }
 
     const userId = req.session.user.user_id;
 
-    // option_id 유효성 체크 필수
     if (!optionId || isNaN(optionId)) {
-        console.log("❌ 잘못된 option_id:", optionId, req.query);
         return res.status(400).send("유효하지 않은 옵션입니다.");
     }
 
@@ -112,20 +110,19 @@ router.get('/add', (req, res) => {
 });
 
 
-
 // 장바구니 버튼 클릭 시
 router.get('/go', (req, res) => {
     if (!req.session.user) {
-        req.session.returnTo = '/cart';
-        return res.redirect('/login');
+        req.session.returnTo = '/shop-mall/cart';
+        return res.redirect('/shop-mall/login');
     }
-    res.redirect('/cart');
+    res.redirect('/shop-mall/cart');
 });
 
 
 // 개별 삭제
-router.post("/delete", (req, res) => {
-    if (!req.session.user) return res.redirect("/login");
+router.post('/delete', (req, res) => {
+    if (!req.session.user) return res.redirect('/shop-mall/login');
 
     const { cart_id } = req.body;
     const userId = req.session.user.user_id;
@@ -137,16 +134,15 @@ router.post("/delete", (req, res) => {
 
         updateCartCount(req, (err2) => {
             if (err2) throw err2;
-            res.redirect('/cart');
+            res.redirect('/shop-mall/cart');
         });
     });
-
 });
 
-// 선택 삭제
 
-router.post("/delete-selected", (req, res) => {
-    if (!req.session.user) return res.redirect("/login");
+// 선택 삭제
+router.post('/delete-selected', (req, res) => {
+    if (!req.session.user) return res.redirect('/shop-mall/login');
 
     const ids = JSON.parse(req.body.ids);
     const userId = req.session.user.user_id;
@@ -158,11 +154,9 @@ router.post("/delete-selected", (req, res) => {
 
         updateCartCount(req, (err2) => {
             if (err2) throw err2;
-            res.redirect('/cart');
+            res.redirect('/shop-mall/cart');
         });
     });
-
 });
-
 
 module.exports = router;
