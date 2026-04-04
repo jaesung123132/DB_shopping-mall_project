@@ -18,7 +18,7 @@
                             </svg>
                         </div>
                         <div class="icon-text">
-                            <a href="/wishlist">좋아요</a>
+                            <a href="/shop-mall/wishlist">좋아요</a>
                         </div>
                     </li>
                     <li>
@@ -29,7 +29,9 @@
                                 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8V22h19.2v-2.8c0-3.2-6.4-4.8-9.6-4.8z" />
                             </svg>
                         </div>
-                        <div class="icon-text"><a href="/mypage">마이</a></div>
+                        <div class="icon-text">
+                            <a href="/shop-mall/mypage">마이</a>
+                        </div>
                     </li>
                     <li>
                         <div class="icon-img">
@@ -38,22 +40,22 @@
                             </svg>
                         </div>
                         <div class="icon-text cart-icon" data-count="<%= cartCount %>">
-                            <a href="/cart/go">장바구니</a>
+                            <a href="/shop-mall/cart/go">장바구니</a>
                         </div>
-
                     </li>
                 </ul>
             </div>
 
             <div class="auth-links">
                 <% if(!user) { %>
-                    <a href="login">로그인 / 회원가입</a>
+                    <a href="/shop-mall/login">로그인 / 회원가입</a>
                     <% } else { %>
                         <span>
                             <%= user.name %>님 안녕하세요.
                         </span>
-
-                        <span class="logout-btn"><a href="/login/logout">로그아웃</a></span>
+                        <span class="logout-btn">
+                            <a href="/shop-mall/login/logout">로그아웃</a>
+                        </span>
                         <% } %>
             </div>
         </div>
@@ -62,17 +64,20 @@
     <div class="search-row">
         <div class="layout-wrapper">
             <div class="logo-area">
-                <a href="/">PROJECT</a>
+                <a href="/shop-mall/">PROJECT</a>
             </div>
 
             <div class="search-container">
                 <div class="search-area">
-                    <form action="/search/result" method="get">
+                    <form action="/shop-mall/search/result" method="get">
                         <input class="animation" type="text" name="keyword" placeholder="상품명을 검색하세요 ..">
                         <button class="search-btn" type="submit">
                             <svg fill="none" viewBox="0 0 18 18" height="18" width="18" class="search-header__icon">
-                                <path fill="#007bff"
-                                    d="M7.132 0C3.197 0 0 3.124 0 6.97c0 3.844 3.197 6.969 7.132 6.969 1.557 0 2.995-.49 4.169-1.32L16.82 18 18 16.847l-5.454-5.342a6.846 6.846 0 0 0 1.718-4.536C14.264 3.124 11.067 0 7.132 0zm0 .82c3.48 0 6.293 2.748 6.293 6.15 0 3.4-2.813 6.149-6.293 6.149S.839 10.37.839 6.969C.839 3.568 3.651.82 7.132.82z">
+                                <path fill="#007bff" d="M7.132 0C3.197 0 0 3.124 0 6.97c0 3.844 3.197 6.969 7.132 6.969
+                                    1.557 0 2.995-.49 4.169-1.32L16.82 18 18 16.847l-5.454-5.342
+                                    a6.846 6.846 0 0 0 1.718-4.536C14.264 3.124 11.067 0 7.132 0zm0 .82
+                                    c3.48 0 6.293 2.748 6.293 6.15 0 3.4-2.813 6.149-6.293 6.149
+                                    S.839 10.37.839 6.969C.839 3.568 3.651.82 7.132.82z">
                                 </path>
                             </svg>
                         </button>
@@ -86,9 +91,9 @@
             <!-- 하단 메뉴바 -->
             <div class="category-container">
                 <% if (user) { %>
-                    <form action="index/<%= user.user_id %>" method="post">
+                    <form action="/shop-mall/index/<%= user.user_id %>" method="post">
                         <% } else { %>
-                            <form action="index" method="post">
+                            <form action="/shop-mall/index" method="post">
                                 <% } %>
                                     <div class="category">
                                         <label>
@@ -105,7 +110,6 @@
                                         </label>
                                     </div>
                             </form>
-
             </div>
         </div>
     </div>
@@ -134,7 +138,7 @@
                 return;
             }
 
-            fetch(`/search/related?keyword=${encodeURIComponent(keyword)}`)
+            fetch(`/shop-mall/search/related?keyword=${encodeURIComponent(keyword)}`)
                 .then(res => res.json())
                 .then(data => {
                     recentList.innerHTML = '';
@@ -143,7 +147,6 @@
                         recentList.innerHTML = '<li>연관된 제목 없음</li>';
                         return;
                     }
-
 
                     data.forEach(title => {
                         const li = document.createElement('li');

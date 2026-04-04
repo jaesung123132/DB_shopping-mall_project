@@ -5,8 +5,8 @@ console.log("db.js loaded");
 const connection = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: 'root1234',
-    database: 'project'
+    password: 'rootroot',
+    database: 'shoppingmall'
 });
 
 connection.connect(error => {

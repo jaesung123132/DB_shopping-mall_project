@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>장바구니</title>
-    <link rel="stylesheet" href="/css/cart.css">
-    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/shop-mall/css/cart.css">
+    <link rel="stylesheet" href="/shop-mall/css/header.css">
 </head>
 
 <body>
@@ -69,8 +69,6 @@
                                             </span>
                                             <% } %>
                                 </div>
-
-
                             </div>
 
                             <div class="item-delete">
@@ -121,23 +119,22 @@
 
         </div>
 
-        <script src="/js/cart.js"></script>
+        <script src="/shop-mall/js/cart.js"></script>
         <script>
             function buyNow() {
                 if (confirm("정말 구매하시겠습니까 ?")) {
-                    location.href = "/purchase/buy";
+                    location.href = "/shop-mall/purchase/buy";
                 }
             }
         </script>
 
-
         <!-- 공용 삭제 폼 -->
-        <form id="deleteForm" action="/cart/delete" method="POST">
+        <form id="deleteForm" action="/shop-mall/cart/delete" method="POST">
             <input type="hidden" name="cart_id" id="deleteInput">
         </form>
 
         <!-- 선택 삭제 폼 -->
-        <form id="deleteSelectedForm" action="/cart/delete-selected" method="POST">
+        <form id="deleteSelectedForm" action="/shop-mall/cart/delete-selected" method="POST">
             <input type="hidden" name="ids" id="selectedInput">
         </form>
 

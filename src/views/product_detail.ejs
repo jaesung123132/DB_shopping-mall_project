@@ -7,8 +7,8 @@
     <title>
         <%= product.product_name %>
     </title>
-    <link rel="stylesheet" href="/css/product_detail.css">
-    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/shop-mall/css/product_detail.css">
+    <link rel="stylesheet" href="/shop-mall/css/header.css">
 </head>
 
 <body>
@@ -63,12 +63,11 @@
                         </div>
                         <% } %>
 
-                            <!-- 옵션 선택 추가 -->
+                            <!-- 옵션 선택 -->
                             <div class="option-box">
                                 <label for="optionSelect">옵션 선택</label>
                                 <select id="optionSelect">
                                     <option value="">옵션을 선택하세요</option>
-
                                     <% options.forEach(opt=> { %>
                                         <option value="<%= opt.option_id %>">
                                             <%= opt.option_name %> (재고: <%= opt.stock %>)
@@ -87,8 +86,8 @@
                                 <%= product.description %>
                             </div>
 
-            </div> <!-- product-info -->
-        </div> <!-- detail-container -->
+            </div>
+        </div>
 
         <script>
             function changeImage(url) {
@@ -98,10 +97,8 @@
             function addToCart() {
                 const optionId = document.getElementById("optionSelect").value;
                 const returnUrl = window.location.pathname + window.location.search;
-
-                window.location.href = `/cart/add?option_id=${optionId}&returnUrl=${encodeURIComponent(returnUrl)}`;
+                window.location.href = `/shop-mall/cart/add?option_id=${optionId}&returnUrl=${encodeURIComponent(returnUrl)}`;
             }
-
 
             function buyNow() {
                 const optionId = document.getElementById("optionSelect").value;
@@ -112,15 +109,12 @@
                 }
 
                 const ok = confirm("바로 구매하시겠습니까?\n장바구니에 담고 이동합니다.");
-
                 if (!ok) return;
 
                 const returnUrl = window.location.pathname + window.location.search;
-
-                // 장바구니에 추가 후 checkout으로 이동
-                window.location.href = `/cart/add?option_id=${optionId}&directBuy=true&returnUrl=${encodeURIComponent(returnUrl)}`;
+                window.location.href =
+                    `/shop-mall/cart/add?option_id=${optionId}&directBuy=true&returnUrl=${encodeURIComponent(returnUrl)}`;
             }
-
         </script>
 
 </body>

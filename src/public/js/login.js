@@ -30,7 +30,7 @@ document.getElementById('emailCheckBtn').addEventListener('click', () => {
         emailMsg.className = "email-message show error";
     }
 
-    fetch(`/login/EmailCheck?email=${encodeURIComponent(email)}`)
+    fetch(`/shop-mall/login/EmailCheck?email=${encodeURIComponent(email)}`)
         .then(res => res.json())
         .then(data => {
             if (data.exists) {

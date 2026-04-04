@@ -5,7 +5,7 @@ const db = require('../config/db');
 router.get('/buy', (req, res) => {
 
     if (!req.session.user) {
-        return res.redirect('/login');
+        return res.redirect('/shop-mall/login');
     }
 
     const userId = req.session.user.user_id;
@@ -86,7 +86,7 @@ router.get('/buy', (req, res) => {
                                     return res.send(`
                                         <script>
                                             alert('구매가 완료되었습니다!');
-                                            location.href='/mypage';
+                                            location.href='/shop-mall/mypage';
                                         </script>
                                     `);
                                 }

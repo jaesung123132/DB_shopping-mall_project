@@ -11,10 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 첫 화면은 추천만 보이니까
     handleCategory("properties");
-
-    // 추천 3개 섹션은 항상 미리 로딩
     loadRecommendSections();
 });
 
@@ -22,19 +19,17 @@ document.addEventListener("DOMContentLoaded", () => {
 // 2) 카테고리별 화면 제어
 // ===============================
 function handleCategory(type) {
-    const mainListWrapper = document.getElementById("main-list-wrapper");  // 메인 리스트 전체 영역
-    const listRecommend = document.getElementById("list-recommend");       // 메인 리스트 UL
-    const recommendSections = document.getElementById("recommend-sections"); // 추천 섹션 3개 묶음
+    const mainListWrapper = document.getElementById("main-list-wrapper");
+    const listRecommend = document.getElementById("list-recommend");
+    const recommendSections = document.getElementById("recommend-sections");
     const title = document.getElementById("main-list-title");
 
     if (type === "properties") {
-        // 추천 탭: 메인 리스트 숨기고 추천 섹션 보임
         mainListWrapper.style.display = "none";
         recommendSections.style.display = "block";
-        return; // 메인 리스트 API 호출 금지!
+        return;
     }
 
-    // 랭킹 / 세일 탭: 추천 섹션 숨기고 메인 리스트 보임
     recommendSections.style.display = "none";
     mainListWrapper.style.display = "block";
 
@@ -44,22 +39,20 @@ function handleCategory(type) {
         title.textContent = "세일 상품 Top 30";
     }
 
-    loadProductList(type); // 목록 불러오기
+    loadProductList(type);
 }
 
-
 // ===============================
-// 3) 메인 상품 목록 불러오기 (랭킹/세일 전용)
+// 3) 메인 상품 목록 불러오기
 // ===============================
 function loadProductList(type) {
-    fetch(`/api/products?type=${type}`)
+    fetch(`/shop-mall/api/products?type=${type}`)
         .then(res => res.json())
         .then(data => {
             renderList("list-recommend", data);
         })
         .catch(err => console.log(err));
 }
-
 
 // ===============================
 // 4) 기존 추천 3개 섹션 로딩
@@ -72,34 +65,32 @@ function loadRecommendSections() {
         const userAge = personalListElement.dataset.userAge;
 
         if (userId) {
-            fetch(`/recommend/personal/${userId}`)
+            fetch(`/shop-mall/recommend/personal/${userId}`)
                 .then(res => res.json())
                 .then(data => renderList("personal-recommend-list", data));
 
-            fetch(`/recommend/similar/${userId}`)
+            fetch(`/shop-mall/recommend/similar/${userId}`)
                 .then(res => res.json())
                 .then(data => renderList("recent-similar-list", data));
         }
 
         if (userAge) {
-            fetch(`/recommend/age/${userAge}`)
+            fetch(`/shop-mall/recommend/age/${userAge}`)
                 .then(res => res.json())
                 .then(data => renderList("age-group-list", data));
         }
     }
 
-    fetch(`/recommend/sale`)
+    fetch(`/shop-mall/recommend/sale`)
         .then(res => res.json())
         .then(data => renderList("sale-list", data));
 }
 
-
 // ===============================
-// 5) 상세/위시 리스팅은 그대로 유지
+// 5) 상세/위시
 // ===============================
-
 function goDetail(id) {
-    window.location.href = `/product/${id}`;
+    window.location.href = `/shop-mall/product/${id}`;
 }
 
 function renderList(targetId, data) {
@@ -107,7 +98,6 @@ function renderList(targetId, data) {
     if (!ul) return;
 
     ul.innerHTML = data.map(p => {
-
         const isDiscount = p.discount_rate > 0;
 
         const priceHTML = isDiscount
@@ -140,16 +130,9 @@ function renderList(targetId, data) {
             data-product-id="${p.product_id}"
             onclick="toggleWish(event, ${p.product_id})"
             aria-label="위시리스트">
-
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20" height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
                         2 5.42 4.42 3 7.5 3
                         9.24 3 10.91 3.81 12 5.09
@@ -165,12 +148,11 @@ function renderList(targetId, data) {
     }).join("");
 }
 
-
 function toggleWish(event, productId) {
     event.stopPropagation();
     const btn = event.currentTarget;
 
-    fetch(`/product/wishlist/${productId}`, { method: "POST" })
+    fetch(`/shop-mall/product/wishlist/${productId}`, { method: "POST" })
         .then(res => res.json())
         .then(data => {
             if (!data.success) {
